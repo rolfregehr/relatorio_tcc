@@ -1,0 +1,48 @@
+# Introdução
+
+
+
+```{r}
+#| echo: false
+#| warning: false
+#| 
+
+pacman::p_load(tidyverse)
+# Censo Escolar
+# Dados baixados em 17/8/2025 de https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/censo-escolar/resultados
+
+arq_dados <- list.files('../dados/', full.names = T, recursive = T)
+censoEscolar2022 <-  read_csv2(arq_dados[which(str_detect(arq_dados, "microdados_ed_basica_2022.csv"))], locale = locale(encoding = "Latin1"))
+
+cor_verde_acizentado_1 = (rgb(red = col2rgb("#8aa99d")[1,] / 255, green = col2rgb("#8aa99d")[2,] / 255, blue = col2rgb("#8aa99d")[3,] / 255, alpha = .9))
+cor_verde_acizentado_2 = (rgb(red = col2rgb("#8aa99d")[1,] / 255, green = col2rgb("#8aa99d")[2,] / 255, blue = col2rgb("#8aa99d")[3,] / 255, alpha = .1))
+
+
+censoEscolar2022 |> 
+    mutate(TP_LOCALIZACAO = case_when(TP_LOCALIZACAO == 1 ~ "Urbana",
+                                      TP_LOCALIZACAO == 2 ~ "Rural"),
+            TP_DEPENDENCIA = case_when(TP_DEPENDENCIA == 1 ~ 'Federal',
+                                       TP_DEPENDENCIA == 2 ~ 'Estadual',
+                                       TP_DEPENDENCIA == 3 ~ 'Municipal',
+                                       TP_DEPENDENCIA == 4 ~ 'Privada'
+                                       )) |> 
+    group_by(TP_LOCALIZACAO, TP_DEPENDENCIA) |> 
+    reframe(n=n()) |> 
+    ggplot(aes(x = TP_LOCALIZACAO, y = TP_DEPENDENCIA, fill = -n))+
+    geom_tile()+
+    geom_text(aes(label = format(n, big.mark = '.', small.mark = ',')), color = "black")+
+    theme(legend.position = "none",
+          axis.title = element_blank()) +
+    labs(title = "Nº de escolas por localização e tipo de financiamento",
+    subtitle = 'Referência: 2022') +
+    scale_fill_gradient(low = cor_verde_acizentado_1, high = cor_verde_acizentado_2)  
+
+
+
+
+# Programa Saúde na Escola (PSE) - Adesão 
+# Dados baixados em 17/8/2025 de https://relatorioaps.saude.gov.br/adesao/pse
+
+
+
+```

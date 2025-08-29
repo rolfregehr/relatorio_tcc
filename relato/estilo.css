@@ -1,0 +1,10 @@
+p {
+  text-align: justify;
+}
+
+code {
+    font-style: italic;
+    font-size:xx-small;
+    color: rgb(210, 30, 201);
+    background-color: brown;
+}

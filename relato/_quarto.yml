@@ -1,0 +1,30 @@
+project:
+  type: book
+lang: pt-BR  # Define o idioma como português brasileiro
+
+book:
+  title: "TCC - UFRRJ"
+  subtitle: 'Pós graduação em análise de dados como método de avaliação de políticas públicas'
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - summary.qmd
+    - references.qmd
+  page-navigation: true
+  page-footer: "Copyright 2025, Rolf Regehr"
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    logo: cover.png
+    css: estilo.css
+  
+  pdf:
+    documentclass: scrreprt
+
+
+

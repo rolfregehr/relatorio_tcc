@@ -1,0 +1,13 @@
+
+```{r}
+#| echo: false
+
+cat("Autor: Rolf Regehr")
+cat('Última modificação: ', format(file.info("index.qmd")$mtime, "%d de %B de %Y"))
+
+```
+
+# Prefácio {.unnumbered}
+
+Documento para registrar o desenvolvimento de um método para avaliação da política pública [Programa Saúde na Escola(PSE)](https://www.gov.br/saude/pt-br/composicao/saps/pse). A proposta é avaliar se as ações do programa têm influência na redução de violências **provocadas** por adolescentes. Se a associação for significativa, avaliar o efeito na redução por ações do PSE.
+
